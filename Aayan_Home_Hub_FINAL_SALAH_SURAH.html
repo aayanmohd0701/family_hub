@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Home • Aayan</title>
+<style>
+:root{--p:#6366f1;--p2:#8b5cf6;--bg:#f5f7ff;--card:rgba(255,255,255,.82);--text:#172033;--muted:#64748b;--line:#e5e7eb;--good:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 10% 10%,#dfe4ff,transparent 30%),radial-gradient(circle at 90% 20%,#d9f6ff,transparent 30%),var(--bg);min-height:100vh}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(255,255,255,.75);backdrop-filter:blur(15px);border-bottom:1px solid #fff}.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px}.logo-box,.avatar,.title-icon{display:grid;place-items:center;background:#eef2ff;border-radius:14px;width:42px;height:42px}.profile{display:flex;gap:9px;align-items:center;font-weight:700}.avatar{background:#fff1df}
+main{max-width:1400px;margin:auto;padding:28px 5% 60px}.hero,.card,.clock,.weather-card{background:var(--card);border:1px solid rgba(255,255,255,.9);box-shadow:0 15px 45px #26335b12;border-radius:24px}
+.hero{padding:35px;margin-bottom:22px}.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,48px)}.hero p{color:var(--muted);margin:0 0 18px}.date-pill,.tag{display:inline-block;padding:8px 12px;border-radius:999px;background:#eef2ff;color:#4f46e5;font-weight:700;font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.section-head h2{font-size:18px;margin:0}.actions{display:flex;gap:8px}.btn,.icon-btn{border:0;border-radius:11px;padding:9px 13px;cursor:pointer;font-weight:800}.btn{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}.icon-btn{background:#eef2ff;color:#4f46e5;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.clock{padding:20px}.clock-top,.weather-top,.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.location{font-weight:900;font-size:18px}.live{font-size:11px;color:var(--good);font-weight:900}.live:before{content:"";display:inline-block;width:7px;height:7px;background:var(--good);border-radius:50%;margin-right:5px}.clock-time{font-size:40px;font-weight:900;margin-top:20px}.clock-zone,.clock-date,.updated{font-size:12px;color:var(--muted);margin-top:5px}
+.weather-card{padding:20px;overflow:hidden}.weather-name{font-weight:900}.weather-main{display:flex;align-items:center;gap:16px;margin:20px 0}.weather-icon{font-size:58px}.temp{font-size:40px;font-weight:900}.desc{color:var(--muted);font-weight:700}.weather-details{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.detail{padding:9px;background:#f8fafc;border-radius:10px;font-size:12px}.forecast{margin-top:10px;font-size:12px;color:var(--muted)}
+.card{padding:20px;margin-top:22px}.card-title{display:flex;align-items:center;gap:10px}.card-title h2{margin:0;font-size:19px}.calendar-controls{display:flex;align-items:center;gap:8px}.calendar-controls button{border:0;background:#eef2ff;color:#4f46e5;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:900}.month-name{font-weight:900;min-width:150px;text-align:center}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.weekdays{margin-top:20px;color:#94a3b8;font-size:12px;font-weight:900;text-align:center}.days{margin-top:8px}.day{min-height:105px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px;position:relative;overflow:hidden}.day.other{background:#f8fafc;color:#cbd5e1}.day.today{outline:3px solid #818cf8}.day-date{font-weight:900;font-size:13px}.events{margin-top:5px;display:flex;flex-direction:column;gap:3px}.event{font-size:10px;line-height:1.2;padding:3px 4px;border-radius:5px;white-space:normal}.holiday{background:#fff7ed;color:#9a3412}.birthday{background:#fce7f3;color:#9d174d}.anniversary{background:#f3e8ff;color:#6b21a8}.event strong{font-weight:900}.holiday-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.tag.h{background:#fff7ed;color:#9a3412}.tag.b{background:#fce7f3;color:#9d174d}.tag.a{background:#f3e8ff;color:#6b21a8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.list{min-height:60px;margin:12px 0}.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item span.done{text-decoration:line-through;color:#94a3b8}.input-row{display:flex;gap:8px}.input-row input,.reminder-form input{flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;outline:0}.check{width:18px;height:18px}
+.reminder-form{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:8px;margin:15px 0}.reminder{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.small{font-size:12px;color:var(--muted)}
+.birthday-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:15px}.birthday{padding:14px;border-radius:14px;background:#f8fafc;text-align:center}.birthday.today{background:#ffc0cb;color:#fff}.birthday .emoji{font-size:30px}
+.modal{position:fixed;inset:0;background:#0f172a88;display:none;place-items:center;z-index:20}.modal.show{display:grid}.modal-box{background:#fff;border-radius:18px;padding:22px;width:min(420px,92vw)}.modal-box input{width:100%;padding:11px;margin:7px 0;border:1px solid var(--line);border-radius:10px}
+#toast{position:fixed;right:20px;bottom:20px;z-index:50;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;display:none;box-shadow:0 10px 30px #0003}
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#070b17;color:#fff;font-size:clamp(35px,7vw,70px);font-weight:900;letter-spacing:2px;transition:.7s}.splash.hide{opacity:0;visibility:hidden}
+.salah-card{padding:20px;background:var(--card);border:1px solid rgba(255,255,255,.9);box-shadow:0 15px 45px #26335b12;border-radius:24px}.salah-location{font-size:18px;font-weight:900}.method-badge{font-size:11px;color:var(--muted);background:#f1f5f9;padding:5px 8px;border-radius:999px}.prayer-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}.prayer{padding:13px 8px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:13px}.prayer.next{background:#eef2ff;border:2px solid #818cf8;transform:translateY(-2px);box-shadow:0 8px 20px #6366f122}.prayer-name{font-size:12px;font-weight:900}.prayer-ar{font-size:12px;color:var(--muted);margin:2px 0}.prayer-time{font-size:19px;font-weight:900}.next-prayer{margin-top:14px;padding:12px 14px;border-radius:13px;background:#f8fafc;font-weight:800}.surah-card{padding:20px;margin-top:22px;background:linear-gradient(135deg,#fff,#f5f3ff);border:1px solid rgba(255,255,255,.9);box-shadow:0 15px 45px #26335b12;border-radius:24px}.surah-arabic{font-size:28px;font-weight:900;direction:rtl;margin:8px 0}.surah-name{font-size:22px;font-weight:900}.surah-meta{color:var(--muted);font-size:13px;margin:5px 0 14px}.surah-actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:900px){.prayer-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.two{grid-template-columns:1fr}.reminder-form{grid-template-columns:1fr}.weekdays{font-size:10px}.day{min-height:90px}.event{font-size:9px}.month-name{min-width:120px}}
+</style>
+</head>
+<body>
+<div id="splash" class="splash">WELCOME 👋</div>
+<header><div class="logo"><div class="logo-box">🏠</div>Our Home</div><div class="profile"><div class="avatar">😊</div>Family Member</div></header>
+<main>
+<section class="hero"><h1>Welcome Home 👋</h1><p>One place for family time, weather, calendar, birthdays, anniversaries, tasks and reminders.</p><span class="date-pill" id="currentDate">Loading...</span></section>
+
+<div class="section-head"><h2>Your Locations</h2><div class="actions"><button class="icon-btn" onclick="addLocation()">+</button></div></div>
+<section class="grid" id="clocks"></section>
+
+<div class="section-head"><h2>Live Weather</h2><div class="actions"><button class="icon-btn" onclick="loadWeatherAll()">↻</button><button class="icon-btn" onclick="addLocation()">+</button></div></div>
+<section class="grid" id="weather"></section><section class="salah-card" id="salah-section"><div class="card-head"><div class="card-title"><div class="title-icon">🕌</div><h2>Daily Salah Times</h2></div><div class="actions"><button class="icon-btn" onclick="loadAllPrayerTimes()">↻</button></div></div><div id="salahCards" class="grid" style="margin-top:14px"></div></section><section class="surah-card"><div class="card-head"><div class="card-title"><div class="title-icon">📖</div><h2>Today's Qur'an Recitation</h2></div><span class="tag" id="surahDay">Daily</span></div><div id="surahContent"></div></section>
+
+<section class="card" id="calendar-section">
+<div class="card-head"><div class="card-title"><div class="title-icon">📅</div><h2>Family Calendar</h2></div><div class="calendar-controls"><button onclick="changeMonth(-1)">‹</button><div class="month-name" id="monthName"></div><button onclick="changeMonth(1)">›</button><button onclick="todayMonth()">●</button></div></div>
+<div class="weekdays"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+<div class="days" id="calendarDays"></div><div class="holiday-list" id="holidayList"></div>
+</section>
+
+<section class="two">
+<div class="card"><div class="card-head"><div class="card-title"><div class="title-icon">✅</div><h2>To-Do List</h2></div><label class="small"><input id="todoNotify" type="checkbox" onchange="toggleTodoNotify()"> 🔔 Active</label></div><div id="todoList" class="list"></div><div class="input-row"><input id="todoInput" placeholder="Add a task..."><button class="btn" onclick="addTodo()">Add</button></div></div>
+<div class="card"><div class="card-head"><div class="card-title"><div class="title-icon">🛒</div><h2>Shopping List</h2></div></div><div id="shopList" class="list"></div><div class="input-row"><input id="shopInput" placeholder="Add item..."><button class="btn" onclick="addShop()">Add</button></div></div>
+</section>
+
+<section class="card"><div class="card-head"><div class="card-title"><div class="title-icon">🔔</div><h2>Reminders</h2></div></div><div class="reminder-form"><input id="remTitle" placeholder="Reminder name"><input id="remDate" type="date"><input id="remTime" type="time"><button class="btn" onclick="addReminder()">Add</button></div><div id="reminders"></div></section>
+
+<section class="card"><div class="card-title"><div class="title-icon">🎂</div><h2>Birthdays & Anniversaries</h2></div><div id="birthdayGrid" class="birthday-grid"></div></section>
+</main>
+
+<div id="locationModal" class="modal"><div class="modal-box"><h2>Add a location</h2><p class="small">Enter a city/town. The app finds its coordinates and timezone.</p><input id="locationInput" placeholder="e.g. Jeddah, London, Hyderabad"><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button class="icon-btn" onclick="closeModal()">Cancel</button><button class="btn" onclick="findLocation()">Add</button></div></div></div>
+<div id="toast"></div>
+
+<script>
+const birthdays=[
+{name:"Aayan",month:1,day:7,emoji:"👦"},{name:"Zayan",month:1,day:22,emoji:"👦"},{name:"Shabana",month:10,day:13,emoji:"👩"},{name:"Haji",month:5,day:10,emoji:"👨"},{name:"Awad",month:6,day:22,emoji:"👨"},{name:"Ruhi",month:4,day:9,emoji:"👩"},{name:"Imtiyaz",month:4,day:7,emoji:"👨"},{name:"Arshad",month:4,day:2,emoji:"👨"},{name:"Hyder",month:12,day:12,emoji:"👨"},{name:"Asma",month:12,day:13,emoji:"👩"},{name:"Imad",month:12,day:6,emoji:"👨"},{name:"Izhan",month:11,day:5,emoji:"👦"},{name:"Uzair",month:4,day:14,emoji:"👦"},{name:"Ruksana",month:11,day:25,emoji:"👩"}];
+const anniversaries=[
+{couple:"Hyder & Asma",month:8,day:3,emoji:"💍"},{couple:"Nannaba & Nannimi",month:5,day:9,emoji:"💍"},{couple:"Haji & Shabbu",month:12,day:29,emoji:"💍"},{couple:"Rafi & Ruksana",month:12,day:17,emoji:"💍"},{couple:"Imtiyaz & Ruhi",month:12,day:16,emoji:"💍"}];
+
+const holidays=[
+{country:"India",date:"2026-01-01",name:"New Year's Day"},{country:"India",date:"2026-01-13",name:"Bhogi"},{country:"India",date:"2026-01-14",name:"Makar Sankranti / Pongal"},{country:"India",date:"2026-01-15",name:"Kanuma"},{country:"India",date:"2026-01-26",name:"Republic Day"},{country:"India",date:"2026-03-02",name:"Holi"},{country:"India",date:"2026-03-20",name:"Ugadi"},{country:"India",date:"2026-03-21",name:"Id-ul-Fitr"},{country:"India",date:"2026-03-26",name:"Sri Rama Navami"},{country:"India",date:"2026-03-31",name:"Mahavir Jayanti"},{country:"India",date:"2026-04-03",name:"Good Friday"},{country:"India",date:"2026-05-01",name:"Buddha Purnima"},{country:"India",date:"2026-05-27",name:"Id-ul-Zuha / Bakrid"},{country:"India",date:"2026-06-26",name:"Muharram"},{country:"India",date:"2026-08-15",name:"Independence Day"},{country:"India",date:"2026-08-26",name:"Prophet Mohammad's Birthday / Id-e-Milad"},{country:"India",date:"2026-09-04",name:"Janmashtami"},{country:"India",date:"2026-09-14",name:"Ganesh Chaturthi"},{country:"India",date:"2026-10-02",name:"Mahatma Gandhi's Birthday"},{country:"India",date:"2026-10-20",name:"Dussehra / Vijay Dashami"},{country:"India",date:"2026-11-08",name:"Diwali / Deepavali"},{country:"India",date:"2026-11-24",name:"Guru Nanak's Birthday"},{country:"India",date:"2026-12-25",name:"Christmas Day"},
+{country:"Saudi Arabia",date:"2026-02-22",name:"Founding Day"},{country:"Saudi Arabia",date:"2026-03-19",name:"Eid Al-Fitr Holiday"},{country:"Saudi Arabia",date:"2026-05-26",name:"Eid Al-Adha Holiday"},{country:"Saudi Arabia",date:"2026-09-23",name:"Saudi National Day"}];
+
+let locations=JSON.parse(localStorage.getItem("aayan_locations")||"null")||[
+{id:1,name:"India",country:"India",countryCode:"IN",emoji:"🇮🇳",lat:16.3067,lon:80.4365,tz:"Asia/Kolkata"},
+{id:2,name:"Saudi Arabia",country:"Saudi Arabia",countryCode:"SA",emoji:"🇸🇦",lat:24.7136,lon:46.6753,tz:"Asia/Riyadh"}];
+if(!locations.some(x=>x.tz==="Asia/Riyadh"))locations.push({id:Date.now(),name:"Saudi Arabia",country:"Saudi Arabia",countryCode:"SA",emoji:"🇸🇦",lat:24.7136,lon:46.6753,tz:"Asia/Riyadh"});
+localStorage.setItem("aayan_locations",JSON.stringify(locations));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=(title,msg="")=>{const t=document.getElementById("toast");t.textContent=title+(msg?" • "+msg:"");t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",3500)};
+const fmt=(d,tz,opts)=>new Intl.DateTimeFormat("en-IN",{timeZone:tz,...opts}).format(d);
+
+function renderClocks(){
+document.getElementById("clocks").innerHTML=locations.map(l=>`<div class="clock"><div class="clock-top"><div class="location">${l.emoji} ${esc(l.name)}</div><div class="live">LIVE</div></div><div class="clock-time" id="clock-${l.id}">--:--:--</div><div class="clock-zone">${esc(l.tz)}</div><div class="clock-date" id="date-${l.id}">Loading...</div></div>`).join("");
+updateClocks();
+}
+function updateClocks(){
+const now=new Date();
+locations.forEach(l=>{const a=document.getElementById("clock-"+l.id),b=document.getElementById("date-"+l.id);if(a)a.textContent=fmt(now,l.tz,{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});if(b)b.textContent=fmt(now,l.tz,{weekday:"long",day:"numeric",month:"long",year:"numeric"});});
+document.getElementById("currentDate").textContent=fmt(now,"Asia/Kolkata",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+
+function weatherInfo(code,isDay){
+if(code===0)return {i:isDay?"🌞":"🌙",t:"Clear"};
+if([1,2].includes(code))return {i:"⛅",t:"Partly cloudy"};
+if(code===3)return {i:"☁️",t:"Cloudy"};
+if([45,48].includes(code))return {i:"🌫️",t:"Foggy"};
+if([51,53,55,56,57,61,63,65,66,67,80,81].includes(code))return {i:"⛈️",t:"Rain"};
+if([71,73,75,77,85,86].includes(code))return {i:"❄️",t:"Snow"};
+if([95,96,99].includes(code))return {i:"⛈️",t:"Thunderstorm"};
+return {i:"🌤️",t:"Weather"};
+}
+function timeOnly(iso,tz){return new Intl.DateTimeFormat("en-IN",{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date(iso));}
+
+async function loadWeather(l){
+const box=document.getElementById("weather-"+l.id);if(!box)return;
+box.innerHTML=`<div class="weather-top"><div class="weather-name">${l.emoji} ${esc(l.name)}</div><div class="live">LIVE</div></div><div class="weather-main"><div class="weather-icon">⌛</div><div><div class="temp">--°C</div><div class="desc">Loading weather...</div></div></div><div class="weather-details"><div class="detail">💧 Humidity --</div><div class="detail">💨 Wind --</div><div class="detail">🌡️ Feels --</div><div class="detail">🌧️ Rain --</div><div class="detail">☁️ Cloud --</div><div class="detail">☀️ UV --</div></div>`;
+try{
+const u=`https://api.open-meteo.com/v1/forecast?latitude=${l.lat}&longitude=${l.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,precipitation,is_day,cloud_cover&hourly=precipitation_probability&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=1`;
+const r=await fetch(u);if(!r.ok)throw Error("weather");
+const d=await r.json(),c=d.current,w=weatherInfo(c.weather_code,c.is_day===1);
+box.innerHTML=`<div class="weather-top"><div class="weather-name">${l.emoji} ${esc(l.name)}</div><div class="live">LIVE</div></div><div class="weather-main"><div class="weather-icon">${w.i}</div><div><div class="temp">${Math.round(c.temperature_2m)}°C</div><div class="desc">${w.t}</div></div></div><div class="weather-details"><div class="detail">💧 Humidity ${c.relative_humidity_2m}%</div><div class="detail">💨 Wind ${Math.round(c.wind_speed_10m)} km/h</div><div class="detail">🌡️ Feels ${Math.round(c.apparent_temperature)}°C</div><div class="detail">🌧️ Rain ${c.precipitation} mm</div><div class="detail">☁️ Cloud ${c.cloud_cover}%</div><div class="detail">☀️ UV ${d.daily.uv_index_max?.[0]??"--"}</div></div><div class="forecast">🌅 ${timeOnly(d.daily.sunrise[0],l.tz)} • 🌇 ${timeOnly(d.daily.sunset[0],l.tz)} • High ${Math.round(d.daily.temperature_2m_max[0])}°C / Low ${Math.round(d.daily.temperature_2m_min[0])}°C</div><div class="updated">Updated ${new Date().toLocaleTimeString()}</div>`;
+}catch(e){box.innerHTML=`<div class="weather-top"><div class="weather-name">${l.emoji} ${esc(l.name)}</div><div>⚠️</div></div><div class="weather-main"><div class="weather-icon">🌐</div><div><div class="temp">--°C</div><div class="desc">Weather unavailable</div></div></div><div class="updated">Check internet connection and press ↻ to retry.</div>`;}
+}
+function renderWeather(){document.getElementById("weather").innerHTML=locations.map(l=>`<div class="weather-card" id="weather-${l.id}"></div>`).join("");loadWeatherAll()}
+function loadWeatherAll(){locations.forEach(loadWeather)}
+
+function addLocation(){document.getElementById("locationModal").classList.add("show");document.getElementById("locationInput").focus()}
+function closeModal(){document.getElementById("locationModal").classList.remove("show")}
+async function findLocation(){
+const q=document.getElementById("locationInput").value.trim();if(!q)return;
+try{
+const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=en&format=json`);const d=await r.json();const p=d.results?.[0];if(!p)throw Error("not found");
+locations.push({id:Date.now(),name:p.name,country:p.country||"Unknown",countryCode:(p.country_code||"").toUpperCase(),emoji:p.country_code==="SA"?"🇸🇦":p.country_code==="IN"?"🇮🇳":"📍",lat:p.latitude,lon:p.longitude,tz:p.timezone});
+localStorage.setItem("aayan_locations",JSON.stringify(locations));closeModal();renderClocks();renderWeather();renderPrayerCards();renderCalendar();toast("📍 Location added",p.name);
+}catch(e){toast("❌ Location not found","Try another city name")}
+}
+
+let cal=new Date();
+function countryForLocation(l){return l.country==="Saudi Arabia"?"Saudi Arabia":l.country==="India"?"India":null}
+function holidayMatches(date){
+const countries=[...new Set(locations.map(countryForLocation).filter(Boolean))];
+return holidays.filter(h=>h.date===date&&countries.includes(h.country));
+}
+function celebrationMatches(m,d){
+return [...birthdays.filter(x=>x.month===m&&x.day===d).map(x=>({...x,type:"birthday"})),...anniversaries.filter(x=>x.month===m&&x.day===d).map(x=>({...x,type:"anniversary"}))];
+}
+function renderCalendar(){
+const y=cal.getFullYear(),m=cal.getMonth(),days=new Date(y,m+1,0).getDate(),start=new Date(y,m,1).getDay();
+document.getElementById("monthName").textContent=new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric"}).format(cal);
+let html="";
+const prev=new Date(y,m,0).getDate();
+for(let i=start-1;i>=0;i--)html+=`<div class="day other"><div class="day-date">${prev-i}</div></div>`;
+for(let d=1;d<=days;d++){
+const ds=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,hs=holidayMatches(ds),cs=celebrationMatches(m+1,d),isToday=new Date().toDateString()===new Date(y,m,d).toDateString();
+html+=`<div class="day ${isToday?"today":""}"><div class="day-date">${d}</div><div class="events">${hs.map(h=>`<div class="event holiday"><strong>🏖️</strong> ${esc(h.name)} <span class="small">(${esc(h.country)})</span></div>`).join("")}${cs.map(c=>`<div class="event ${c.type}"><strong>${c.emoji}</strong> ${esc(c.type==="birthday"?c.name:c.couple)}</div>`).join("")}</div></div>`;
+}
+const total=Math.ceil((start+days)/7)*7;
+for(let d=1;d<=total-start-days;d++)html+=`<div class="day other"><div class="day-date">${d}</div></div>`;
+document.getElementById("calendarDays").innerHTML=html;
+const monthEvents=holidays.filter(h=>new Date(h.date+"T00:00:00").getFullYear()===y&&new Date(h.date+"T00:00:00").getMonth()===m&&[...new Set(locations.map(countryForLocation).filter(Boolean))].includes(h.country));
+document.getElementById("holidayList").innerHTML=monthEvents.map(h=>`<span class="tag h">🏖️ ${h.date.slice(8)} — ${esc(h.country)}: ${esc(h.name)}</span>`).join("")||`<span class="tag">No country holidays this month</span>`;
+}
+function changeMonth(n){cal.setMonth(cal.getMonth()+n);renderCalendar()}function todayMonth(){cal=new Date();renderCalendar()}
+
+/* DAILY SALAH / NAMAZ */
+const prayerMethods={IN:{method:1,label:"Karachi"},SA:{method:4,label:"Umm Al-Qura, Makkah"},AE:{method:16,label:"Dubai"},QA:{method:10,label:"Qatar"},KW:{method:9,label:"Kuwait"},SG:{method:11,label:"Singapore"},ID:{method:20,label:"Indonesia"},MY:{method:17,label:"Malaysia"},EG:{method:5,label:"Egypt"},TR:{method:13,label:"Diyanet"},GB:{method:3,label:"Muslim World League"},US:{method:2,label:"ISNA"},CA:{method:2,label:"ISNA"},PK:{method:1,label:"Karachi"},BD:{method:1,label:"Karachi"}};
+const prayerArabic={Fajr:"الفجر",Sunrise:"الشروق",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
+const prayerCache={};
+function getPrayerMethod(l){return prayerMethods[l.countryCode]||(l.country==="Saudi Arabia"?{method:4,label:"Umm Al-Qura, Makkah"}:l.country==="India"?{method:1,label:"Karachi"}:{method:3,label:"Muslim World League"})}
+function localParts(tz,kind){const opt=kind==="date"?{year:"numeric",month:"2-digit",day:"2-digit"}:{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"};const p=new Intl.DateTimeFormat("en-GB",{timeZone:tz,...opt}).formatToParts(new Date());return Object.fromEntries(p.filter(x=>x.type!=="literal").map(x=>[x.type,x.value]))}
+function countdown(sec){sec=Math.max(0,Math.floor(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),ss=sec%60;return (h?String(h).padStart(2,"0")+":":"")+String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0")}
+function prayerNext(l,t){const c=localParts(l.tz,"time"),now=+c.hour*3600+ +c.minute*60+ +c.second;let next="",diff=Infinity;["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(k=>{if(!t[k])return;const [h,m]=t[k].split(":").map(Number);let d=h*3600+m*60-now;if(d<=0)d+=86400;if(d<diff){diff=d;next=k}});return {next,diff}}
+function updatePrayerCountdown(l){const t=prayerCache[l.id];if(!t)return;const x=prayerNext(l,t),n=document.getElementById("next-"+l.id),c=document.getElementById("count-"+l.id);if(n)n.textContent=x.next||"—";if(c)c.textContent=x.next?"in "+countdown(x.diff):""}
+function renderPrayerCard(l,t){const b=document.getElementById("salah-"+l.id);if(!b)return;const method=getPrayerMethod(l),x=prayerNext(l,t);b.innerHTML=`<div class="card-head"><div><div class="salah-location">${l.emoji} ${esc(l.name)}</div><div class="small">${esc(l.country)} • ${esc(l.tz)}</div></div><span class="method-badge">${esc(method.label)}</span></div><div class="prayer-grid">${["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"].map(k=>`<div class="prayer ${k===x.next?"next":""}"><div class="prayer-name">${k}</div><div class="prayer-ar">${prayerArabic[k]}</div><div class="prayer-time">${t[k]||"--:--"}</div></div>`).join("")}</div><div class="next-prayer">🕰️ Next prayer: <strong id="next-${l.id}">${x.next||"—"}</strong> <span id="count-${l.id}">${x.next?"in "+countdown(x.diff):""}</span></div><div class="updated">${esc(t.date||"Today")} • Times calculated for this location</div>`}
+async function loadPrayerTimes(l){const b=document.getElementById("salah-"+l.id);if(!b)return;b.innerHTML=`<div class="salah-location">${l.emoji} ${esc(l.name)}</div><div class="updated">Loading prayer times…</div>`;try{const d=localParts(l.tz,"date"),date=`${d.day}-${d.month}-${d.year}`,m=getPrayerMethod(l),url=`https://api.aladhan.com/v1/timings/${date}?latitude=${l.lat}&longitude=${l.lon}&method=${m.method}&school=0&midnightMode=1`,r=await fetch(url);if(!r.ok)throw Error();const j=await r.json();if(j.code!==200)throw Error();prayerCache[l.id]={...j.data.timings,date:j.data.date?.readable||date};renderPrayerCard(l,prayerCache[l.id])}catch(e){b.innerHTML=`<div class="salah-location">${l.emoji} ${esc(l.name)}</div><div class="updated">⚠️ Unable to load prayer times. Press ↻ to retry.</div>`}}
+function renderPrayerCards(){document.getElementById("salahCards").innerHTML=locations.map(l=>`<div class="salah-card" id="salah-${l.id}"></div>`).join("");loadAllPrayerTimes()}
+function loadAllPrayerTimes(){locations.forEach(loadPrayerTimes)}
+setInterval(()=>locations.forEach(updatePrayerCountdown),1000);setInterval(loadAllPrayerTimes,30*60*1000);
+/* DAILY SURAH */
+const dailySurahs=[{name:"Al-Fatihah",arabic:"الفاتحة",number:1,meaning:"The Opening",note:"Begin the day with a short recitation.",link:"https://quran.com/1"},{name:"Al-Kahf",arabic:"الكهف",number:18,meaning:"The Cave",note:"Especially suited to a Friday recitation.",link:"https://quran.com/18"},{name:"Ya-Sin",arabic:"يس",number:36,meaning:"Ya-Sin",note:"Take a few quiet minutes for recitation.",link:"https://quran.com/36"},{name:"Ar-Rahman",arabic:"الرحمن",number:55,meaning:"The Most Merciful",note:"Reflect on Allah's blessings and mercy.",link:"https://quran.com/55"},{name:"Al-Mulk",arabic:"الملك",number:67,meaning:"The Sovereignty",note:"A simple daily Qur'an habit.",link:"https://quran.com/67"},{name:"Al-Waqi'ah",arabic:"الواقعة",number:56,meaning:"The Inevitable",note:"Make time for recitation and reflection.",link:"https://quran.com/56"},{name:"Al-Ikhlas",arabic:"الإخلاص",number:112,meaning:"Sincerity",note:"You can also recite Al-Falaq and An-Nas.",link:"https://quran.com/112"}];
+function renderDailySurah(){const today=new Date();const start=new Date(today.getFullYear(),0,1);start.setHours(0,0,0,0);today.setHours(0,0,0,0);const i=Math.floor((today-start)/86400000)%dailySurahs.length,s=dailySurahs[i],key="surah-read-"+today.toISOString().slice(0,10),read=localStorage.getItem(key)==="1";document.getElementById("surahDay").textContent=`Day ${i+1} of ${dailySurahs.length}`;document.getElementById("surahContent").innerHTML=`<div class="surah-arabic">${s.arabic}</div><div class="surah-name">${esc(s.name)} — ${esc(s.meaning)}</div><div class="surah-meta">Surah ${s.number} • ${esc(s.note)}</div><div class="surah-actions"><a class="btn" href="${s.link}" target="_blank" rel="noopener">📖 Read Surah</a><button class="icon-btn" onclick="markSurahRead()">${read?"✅ Read today":"☑️ Mark as read"}</button></div>`}
+function markSurahRead(){localStorage.setItem("surah-read-"+new Date().toISOString().slice(0,10),"1");renderDailySurah();toast("📖 Qur'an","Marked as read today.")}
+
+let todos=JSON.parse(localStorage.getItem("aayan_todos")||"[]"),shops=JSON.parse(localStorage.getItem("aayan_shops")||"[]"),rems=JSON.parse(localStorage.getItem("aayan_rems")||"[]");
+function save(){localStorage.setItem("aayan_todos",JSON.stringify(todos));localStorage.setItem("aayan_shops",JSON.stringify(shops));localStorage.setItem("aayan_rems",JSON.stringify(rems))}
+function renderTodos(){document.getElementById("todoList").innerHTML=todos.map(t=>`<div class="item"><label><input class="check" type="checkbox" ${t.done?"checked":""} onchange="toggleTodo(${t.id})"> <span class="${t.done?"done":""}">${esc(t.text)}</span></label><button class="icon-btn" onclick="deleteTodo(${t.id})">×</button></div>`).join("")||`<div class="small">No tasks yet ✨</div>`}
+function addTodo(){const i=document.getElementById("todoInput"),v=i.value.trim();if(!v)return;todos.push({id:Date.now(),text:v,done:false});i.value="";save();renderTodos();toast("✅ Task added",v);notify("Task added",v)}
+function toggleTodo(id){todos=todos.map(t=>t.id===id?{...t,done:!t.done}:t);save();renderTodos()}
+function deleteTodo(id){todos=todos.filter(t=>t.id!==id);save();renderTodos()}
+function renderShops(){document.getElementById("shopList").innerHTML=shops.map(x=>`<div class="item"><span>${esc(x.text)}</span><button class="icon-btn" onclick="shops=shops.filter(s=>s.id!==${x.id});save();renderShops()">×</button></div>`).join("")||`<div class="small">No shopping items yet 🛒</div>`}
+function addShop(){const i=document.getElementById("shopInput"),v=i.value.trim();if(!v)return;shops.push({id:Date.now(),text:v});i.value="";save();renderShops()}
+function renderRems(){document.getElementById("reminders").innerHTML=rems.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(r=>`<div class="reminder"><div><strong>${esc(r.title)}</strong><div class="small">${r.date} ${r.time}</div></div><button class="icon-btn" onclick="rems=rems.filter(x=>x.id!==${r.id});save();renderRems()">×</button></div>`).join("")||`<div class="small">No reminders yet 🔔</div>`}
+function addReminder(){const t=document.getElementById("remTitle").value.trim(),d=document.getElementById("remDate").value,tm=document.getElementById("remTime").value;if(!t||!d||!tm)return;rems.push({id:Date.now(),title:t,date:d,time:tm,notified:false});save();renderRems();document.getElementById("remTitle").value="";notify("Reminder set",`${t} • ${d} ${tm}`)}
+function checkReminders(){const now=new Date(),key=now.toISOString().slice(0,16);rems.forEach(r=>{if(!r.notified&&r.date+"T"+r.time===key){notify("🔔 "+r.title,"Your reminder is due.");r.notified=true;save()}})}
+let todoNotify=localStorage.getItem("aayan_todo_notify")==="1";document.getElementById("todoNotify").checked=todoNotify;
+function toggleTodoNotify(){todoNotify=document.getElementById("todoNotify").checked;localStorage.setItem("aayan_todo_notify",todoNotify?"1":"0");if(todoNotify&&"Notification"in window&&Notification.permission==="default")Notification.requestPermission()}
+function notify(title,body){if(!todoNotify&&title==="Task added")return;if("Notification"in window&&Notification.permission==="granted")new Notification(title,{body});}
+setInterval(checkReminders,1000);setInterval(()=>{if(todoNotify&&todos.some(t=>!t.done))notify("📝 Active To-Do List",`${todos.filter(t=>!t.done).length} unfinished task(s) remain.`)},30*60*1000);
+
+renderClocks();renderWeather();renderPrayerCards();renderDailySurah();renderCalendar();renderTodos();renderShops();renderRems();updateClocks();setInterval(updateClocks,1000);setInterval(loadWeatherAll,10*60*1000);
+document.getElementById("todoInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTodo()});document.getElementById("shopInput").addEventListener("keydown",e=>{if(e.key==="Enter")addShop()});
+setTimeout(()=>document.getElementById("splash").classList.add("hide"),1200);
+</script>
+</body>
+</html>
